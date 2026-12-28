@@ -1,0 +1,48 @@
+package ru.koleboshin.tools
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import ru.koleboshin.tools.ui.Eu
+import ru.koleboshin.tools.ui.HomeScreen
+import ru.koleboshin.tools.ui.KoleboshinTheme
+import ru.koleboshin.tools.ui.tools.JsonToolScreen
+import ru.koleboshin.tools.ui.tools.LinksScreen
+import ru.koleboshin.tools.ui.tools.PunycodeScreen
+import ru.koleboshin.tools.ui.tools.SpfScreen
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            KoleboshinTheme {
+                KoleboshinApp()
+            }
+        }
+    }
+}
+
+@Composable
+private fun KoleboshinApp() {
+    var screen by rememberSaveable { mutableStateOf("home") }
+    BackHandler(enabled = screen != "home") { screen = "home" }
+    Box(Modifier.fillMaxSize().background(Eu.Bg)) {
+        when (screen) {
+            "json" -> JsonToolScreen(onBack = { screen = "home" })
+            "punycode" -> PunycodeScreen(onBack = { screen = "home" })
+            "links" -> LinksScreen(onBack = { screen = "home" })
+            "spf" -> SpfScreen(onBack = { screen = "home" })
+            else -> HomeScreen(onOpen = { screen = it })
+        }
+    }
+}
