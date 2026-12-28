@@ -16,10 +16,14 @@ import androidx.compose.ui.Modifier
 import ru.koleboshin.tools.ui.Eu
 import ru.koleboshin.tools.ui.HomeScreen
 import ru.koleboshin.tools.ui.KoleboshinTheme
+import ru.koleboshin.tools.ui.tools.DnsScreen
 import ru.koleboshin.tools.ui.tools.JsonToolScreen
 import ru.koleboshin.tools.ui.tools.LinksScreen
+import ru.koleboshin.tools.ui.tools.OgScreen
 import ru.koleboshin.tools.ui.tools.PunycodeScreen
+import ru.koleboshin.tools.ui.tools.RedirectScreen
 import ru.koleboshin.tools.ui.tools.SpfScreen
+import ru.koleboshin.tools.ui.tools.SslScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,6 +46,10 @@ private fun KoleboshinApp() {
             "punycode" -> PunycodeScreen(onBack = { screen = "home" })
             "links" -> LinksScreen(onBack = { screen = "home" })
             "spf" -> SpfScreen(onBack = { screen = "home" })
+            "dig" -> DnsScreen(onBack = { screen = "home" })
+            "redirect" -> RedirectScreen(onBack = { screen = "home" })
+            "og" -> OgScreen(onBack = { screen = "home" })
+            "ssl" -> SslScreen(onBack = { screen = "home" })
             else -> HomeScreen(onOpen = { screen = it })
         }
     }

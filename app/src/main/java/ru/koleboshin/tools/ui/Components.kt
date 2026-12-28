@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -340,6 +341,14 @@ fun EuCheckbox(
 
 @Composable
 fun EuTopBar() {
+    val context = LocalContext.current
+    val version = remember {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
+        } catch (e: Exception) {
+            ""
+        }
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -359,7 +368,9 @@ fun EuTopBar() {
         Spacer(Modifier.width(6.dp))
         Text("SYSTEM ONLINE", fontFamily = MonoFamily, fontSize = 10.sp, letterSpacing = 0.8.sp, color = Eu.Muted)
         Spacer(Modifier.weight(1f))
-        Text("v0.1", fontFamily = MonoFamily, fontSize = 10.sp, color = Eu.Muted)
+        if (version.isNotEmpty()) {
+            Text("v$version", fontFamily = MonoFamily, fontSize = 10.sp, color = Eu.Muted)
+        }
     }
 }
 

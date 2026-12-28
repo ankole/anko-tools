@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -36,18 +36,25 @@ data class ToolInfo(
     val title: String,
     val glyph: String,
     val description: String,
-    val kanji: String
+    val kanji: String,
+    val online: Boolean = false
 )
 
 val APP_TOOLS = listOf(
     ToolInfo("json", "JSON-валидатор", "{ }", "Проверка, форматирование и статистика", "JSON"),
     ToolInfo("punycode", "Punycode", "IDN", "Домен в ASCII и обратно", "IDN"),
     ToolInfo("links", "Ссылки на соцсети", "@", "Ник или номер → готовые ссылки", "LINKS"),
-    ToolInfo("spf", "SPF-генератор", "SPF", "Запись для почтовых сервисов и свой IP", "SPF")
+    ToolInfo("spf", "SPF-генератор", "SPF", "Запись для почтовых сервисов и свой IP", "SPF"),
+    ToolInfo("dig", "DNS-запросы", "DNS", "A, AAAA, MX, TXT, NS и другие записи", "DNS", online = true),
+    ToolInfo("redirect", "Проверка редиректов", "HTTP", "Цепочка перенаправлений адреса", "HTTP", online = true),
+    ToolInfo("og", "Open Graph", "OG", "Превью ссылки: заголовок, описание, картинка", "OG", online = true),
+    ToolInfo("ssl", "SSL-сертификат", "TLS", "Срок действия, издатель, цепочка, TLS", "TLS", online = true)
 )
 
 @Composable
 fun HomeScreen(onOpen: (String) -> Unit) {
+    val offline = APP_TOOLS.count { !it.online }
+    val online = APP_TOOLS.count { it.online }
     Column(Modifier.fillMaxSize().background(Eu.Bg)) {
         EuTopBar()
         Column(
@@ -58,7 +65,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 Text("ИНСТРУМЕНТЫ", fontFamily = OswaldFamily, fontWeight = FontWeight.SemiBold, fontSize = 28.sp, color = Eu.Ink, letterSpacing = 0.4.sp)
             }
             Spacer(Modifier.height(2.dp))
-            Text("v0.1 · работают без интернета", fontFamily = MonoFamily, fontSize = 10.5.sp, color = Eu.Muted)
+            Text("v0.2 · $offline офлайн · $online с сетью", fontFamily = MonoFamily, fontSize = 10.5.sp, color = Eu.Muted)
             Spacer(Modifier.height(16.dp))
 
             APP_TOOLS.chunked(2).forEach { pair ->
@@ -76,14 +83,14 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 Text("О ПРИЛОЖЕНИИ", fontFamily = MonoFamily, fontSize = 10.sp, letterSpacing = 1.sp, color = Eu.Muted)
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Инструменты koleboshin.ru для телефона. Всё считается прямо на устройстве. Приложение не запрашивает разрешение на интернет и не делает никаких сетевых запросов.",
+                    "Инструменты koleboshin.ru для телефона. Офлайн-инструменты считают всё на устройстве. Сетевым (DNS, редиректы, Open Graph, SSL) нужен интернет — запросы идут напрямую с телефона к проверяемым сайтам, без промежуточных серверов.",
                     fontFamily = JuraFamily,
                     fontSize = 14.sp,
                     lineHeight = 21.sp,
                     color = Eu.Ink
                 )
                 Spacer(Modifier.height(8.dp))
-                EuNote("Дальше: изображения, валидаторы, DNS, SSL, WHOIS, Open Graph, почта домена.")
+                EuNote("Дальше: SSL-дополнения, WHOIS, почта домена, изображения, валидаторы.")
             }
             Spacer(Modifier.height(20.dp))
         }
@@ -108,15 +115,26 @@ private fun ToolCard(tool: ToolInfo, onOpen: () -> Unit, modifier: Modifier = Mo
             .clickable(onClick = onOpen)
             .padding(14.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(34.dp)
-                .clip(RectangleShape)
-                .background(Eu.Surface.copy(alpha = 0.85f))
-                .border(1.dp, Eu.Border),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(tool.glyph, fontFamily = MonoFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = Eu.Accent)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(RectangleShape)
+                    .background(Eu.Surface.copy(alpha = 0.85f))
+                    .border(1.dp, Eu.Border),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(tool.glyph, fontFamily = MonoFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = Eu.Accent)
+            }
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = if (tool.online) "СЕТЬ" else "ОФЛАЙН",
+                fontFamily = MonoFamily,
+                fontSize = 8.5.sp,
+                letterSpacing = 0.8.sp,
+                color = if (tool.online) Eu.Accent else Eu.Muted,
+                modifier = Modifier.border(1.dp, Eu.BorderSoft).padding(horizontal = 5.dp, vertical = 2.dp)
+            )
         }
         Spacer(Modifier.height(12.dp))
         Text(tool.title, fontFamily = OswaldFamily, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, color = Eu.Ink)

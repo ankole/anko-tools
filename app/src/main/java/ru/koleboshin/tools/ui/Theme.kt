@@ -24,6 +24,7 @@ object Eu {
     val Alert = Color(0xFFE31C18)
     val Border = Color(0x80F08724)
     val BorderSoft = Color(0x3DF08724)
+    val ErrorText = Color(0xFFFF877D)
 }
 
 val OswaldFamily = FontFamily(

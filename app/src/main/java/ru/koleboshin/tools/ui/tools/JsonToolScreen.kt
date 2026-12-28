@@ -29,8 +29,6 @@ import ru.koleboshin.tools.ui.OswaldFamily
 import ru.koleboshin.tools.ui.ToolScaffold
 import ru.koleboshin.tools.ui.rememberCopy
 
-private val ErrorColor = Color(0xFFFF877D)
-
 @Composable
 fun JsonToolScreen(onBack: () -> Unit) {
     var input by rememberSaveable { mutableStateOf("") }
@@ -116,7 +114,7 @@ fun JsonToolScreen(onBack: () -> Unit) {
                     fontFamily = JuraFamily,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    color = if (ok) Eu.Mint else ErrorColor
+                    color = if (ok) Eu.Mint else Eu.ErrorText
                 )
             }
         }
