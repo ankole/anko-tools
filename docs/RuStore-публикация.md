@@ -31,9 +31,16 @@
 | `keystore/rustore-api-key.txt` | тот же ключ одной строкой Base64 (как показывает консоль) |
 | `keystore/koleboshin-tools.jks` | ключ подписи APK (не путать с API-ключом) |
 
-**Чего не хватает:** `Key ID` (число из RuStore Консоли, в таблице ключей рядом с названием) —
-в файлах его нет. Без `keyId` токен не получить. Его можно сохранить в
-`keystore/rustore-key-id.txt` (не в git) или передать аргументом/переменной `RUSTORE_KEY_ID`.
+**Key ID получен:** `2351039029`, сохранён в `keystore/rustore-key-id.txt` (не в git).
+Проверено 30.12.2026: токен выдаётся (`code: OK`, TTL 900 с), список приложений читается:
+
+```json
+{ "appId": 2063819523, "packageName": "ru.koleboshin.tools", "appName": "anko-tools",
+  "appStatus": "NOT_PUBLISHED", "versionCode": 0 }
+```
+
+Пока у приложения нет активной версии (`NOT_PUBLISHED`), API не даст создать черновик —
+первую версию публикуют через мастер в RuStore Консоли. После её выхода можно автоматизировать обновления.
 
 Убедиться, что у ключа включены нужные методы: список приложений, создание черновика версии,
 загрузка APK, загрузка иконки, загрузка скриншотов, отправка на модерацию (и, если нужна ручная
@@ -74,12 +81,16 @@
 
 ## Скрипт
 
-`tools/rustore-api.mjs` — генерация токена и список приложений (Node 18+, без зависимостей):
+`tools/rustore-api.mjs` — генерация токена и список приложений (Node 18+, без зависимостей).
+Key ID берётся из `keystore/rustore-key-id.txt` (или аргументом / `RUSTORE_KEY_ID`).
+
+**Важно:** RuStore API отдаёт цепочку сертификатов, которую встроенное хранилище Node не знает
+(на Windows — «SELF_SIGNED_CERT_IN_CHAIN»). Нужно запускать Node с системным хранилищем
+сертификатов: ключ `--use-system-ca` (Node 22.15+ / 24, проверено на Node v24.22.3).
 
 ```bash
-# Key ID можно положить в keystore/rustore-key-id.txt или передать так:
-node tools/rustore-api.mjs token 123456      # {"code":"OK","ttl":900,"jwe":"…"}
-node tools/rustore-api.mjs apps 123456       # приложения аккаунта: appId, packageName, статус, версия
+node --use-system-ca tools/rustore-api.mjs token  # {"code":"OK","ttl":900,"jwe":"…"}
+node --use-system-ca tools/rustore-api.mjs apps   # приложения аккаунта: appId, packageName, статус, версия
 ```
 
 Приватный ключ скрипт берёт из `keystore/rustore-api-key.pem` или `.txt` (сам добавит PEM-заголовки).
