@@ -359,8 +359,8 @@ fun EuTopBar() {
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text("anko", fontFamily = OswaldFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Eu.Ink)
-        Text("-tools", fontFamily = OswaldFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Eu.Accent)
+        Text("K", fontFamily = OswaldFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Eu.Ink)
+        Text("-Tools", fontFamily = OswaldFamily, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Eu.Accent)
         Spacer(Modifier.width(10.dp))
         Text("新世紀", fontFamily = OswaldFamily, fontSize = 11.sp, color = Eu.Muted)
         Spacer(Modifier.width(10.dp))

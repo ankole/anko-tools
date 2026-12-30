@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "anko-tools"
+rootProject.name = "K-Tools"
 include(":app")

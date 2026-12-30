@@ -50,7 +50,9 @@ val APP_TOOLS = listOf(
     ToolInfo("dig", "DNS-запросы", "DNS", "A, AAAA, MX, TXT, NS и другие записи", "DNS", online = true),
     ToolInfo("redirect", "Проверка редиректов", "HTTP", "Цепочка перенаправлений адреса", "HTTP", online = true),
     ToolInfo("og", "Open Graph", "OG", "Превью ссылки: заголовок, описание, картинка", "OG", online = true),
-    ToolInfo("ssl", "SSL-сертификат", "TLS", "Срок действия, издатель, цепочка, TLS", "TLS", online = true)
+    ToolInfo("ssl", "SSL-сертификат", "TLS", "Срок действия, издатель, цепочка, TLS", "TLS", online = true),
+    ToolInfo("whois", "WHOIS домена", "WHO", "Регистратор, даты, статус, NS", "WHOIS", online = true),
+    ToolInfo("mail", "Почта домена", "MAIL", "MX, SPF, DMARC, DKIM", "MAIL", online = true)
 )
 
 @Composable
@@ -93,14 +95,14 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 Text("О ПРИЛОЖЕНИИ", fontFamily = MonoFamily, fontSize = 10.sp, letterSpacing = 1.sp, color = Eu.Muted)
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "anko-tools — инструменты koleboshin.ru для телефона. Офлайн-инструменты считают всё на устройстве. Сетевым (DNS, редиректы, Open Graph, SSL) нужен интернет — запросы идут напрямую с телефона к проверяемым сайтам, без промежуточных серверов.",
+                    "K-Tools — инструменты koleboshin.ru для телефона. Офлайн-инструменты считают всё на устройстве. Сетевым (DNS, редиректы, Open Graph, SSL, WHOIS, почта домена) нужен интернет — запросы идут напрямую с телефона к проверяемым сайтам, без промежуточных серверов.",
                     fontFamily = JuraFamily,
                     fontSize = 14.sp,
                     lineHeight = 21.sp,
                     color = Eu.Ink
                 )
                 Spacer(Modifier.height(8.dp))
-                EuNote("Дальше: SSL-дополнения, WHOIS, почта домена, изображения, валидаторы.")
+                EuNote("Дальше: изображения, валидаторы, история проверок.")
             }
             Spacer(Modifier.height(20.dp))
         }

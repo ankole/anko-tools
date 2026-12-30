@@ -29,6 +29,8 @@ import ru.koleboshin.tools.ui.tools.PunycodeScreen
 import ru.koleboshin.tools.ui.tools.RedirectScreen
 import ru.koleboshin.tools.ui.tools.SpfScreen
 import ru.koleboshin.tools.ui.tools.SslScreen
+import ru.koleboshin.tools.ui.tools.WhoisScreen
+import ru.koleboshin.tools.ui.tools.MailScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +64,8 @@ private fun KoleboshinApp() {
                 "redirect" -> RedirectScreen(onBack = { screen = "home" })
                 "og" -> OgScreen(onBack = { screen = "home" })
                 "ssl" -> SslScreen(onBack = { screen = "home" })
+                "whois" -> WhoisScreen(onBack = { screen = "home" })
+                "mail" -> MailScreen(onBack = { screen = "home" })
                 else -> HomeScreen(onOpen = { screen = it })
             }
         }
