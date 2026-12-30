@@ -20,6 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +28,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,6 +55,14 @@ val APP_TOOLS = listOf(
 
 @Composable
 fun HomeScreen(onOpen: (String) -> Unit) {
+    val context = LocalContext.current
+    val version = remember {
+        try {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: ""
+        } catch (e: Exception) {
+            ""
+        }
+    }
     val offline = APP_TOOLS.count { !it.online }
     val online = APP_TOOLS.count { it.online }
     Column(Modifier.fillMaxSize().background(Eu.Bg)) {
@@ -65,7 +75,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 Text("ИНСТРУМЕНТЫ", fontFamily = OswaldFamily, fontWeight = FontWeight.SemiBold, fontSize = 28.sp, color = Eu.Ink, letterSpacing = 0.4.sp)
             }
             Spacer(Modifier.height(2.dp))
-            Text("v0.2 · $offline офлайн · $online с сетью", fontFamily = MonoFamily, fontSize = 10.5.sp, color = Eu.Muted)
+            Text((if (version.isNotEmpty()) "v$version · " else "") + "$offline офлайн · $online с сетью", fontFamily = MonoFamily, fontSize = 10.5.sp, color = Eu.Muted)
             Spacer(Modifier.height(16.dp))
 
             APP_TOOLS.chunked(2).forEach { pair ->
@@ -83,7 +93,7 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 Text("О ПРИЛОЖЕНИИ", fontFamily = MonoFamily, fontSize = 10.sp, letterSpacing = 1.sp, color = Eu.Muted)
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Инструменты koleboshin.ru для телефона. Офлайн-инструменты считают всё на устройстве. Сетевым (DNS, редиректы, Open Graph, SSL) нужен интернет — запросы идут напрямую с телефона к проверяемым сайтам, без промежуточных серверов.",
+                    "anko-tools — инструменты koleboshin.ru для телефона. Офлайн-инструменты считают всё на устройстве. Сетевым (DNS, редиректы, Open Graph, SSL) нужен интернет — запросы идут напрямую с телефона к проверяемым сайтам, без промежуточных серверов.",
                     fontFamily = JuraFamily,
                     fontSize = 14.sp,
                     lineHeight = 21.sp,

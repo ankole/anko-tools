@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "koleboshin-tools"
+rootProject.name = "anko-tools"
 include(":app")

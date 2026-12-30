@@ -1,8 +1,10 @@
-# koleboshin tools — Android
+# anko-tools — Android
 
 Инструменты [koleboshin.ru](https://koleboshin.ru/) для Android: офлайн- и сетевые.
 Только инструменты: без блога, формы обратной связи, мониторинга и рекламы.
 Нативный интерфейс на **Kotlin + Jetpack Compose** (не WebView).
+
+**В v0.3:** приложение переименовано в **anko-tools** (бренд в шапке и название на лаунчере); исправлено наложение шапки на системную строку состояния / вырез экрана на Android 15 — контент учитывает `WindowInsets.safeDrawing`, включая клавиатуру и навигационную полосу.
 
 <p>
   <img src="docs/screenshots/home.png" width="240" alt="Главная — сетка инструментов">
@@ -11,7 +13,7 @@
   <img src="docs/screenshots/ssl.png" width="240" alt="SSL-сертификат">
 </p>
 
-## Возможности v0.2
+## Возможности v0.3
 
 | Инструмент | Что умеет | Нужна сеть |
 |---|---|---|
@@ -46,7 +48,7 @@
 - Kotlin 2.0.21, Jetpack Compose (BOM 2024.12.01), Material 3, Activity Compose 1.9.3
 - OkHttp 4.12.0 (HTTP), jsoup 1.18.3 (разбор HTML), dnsjava 3.6.5 (DNS)
 - minSdk 26 (Android 8.0), targetSdk/compileSdk 35
-- versionCode 2, versionName "0.2"
+- versionCode 3, versionName "0.3"
 - Пакет: `ru.koleboshin.tools`
 
 ## Сборка
@@ -88,7 +90,7 @@ keyPassword=…
 
 ```
 app/src/main/java/ru/koleboshin/tools/
-  MainActivity.kt          — навигация: главная ↔ экраны инструментов, BackHandler
+  MainActivity.kt          — навигация: главная ↔ экраны инструментов, BackHandler, edge-to-edge и WindowInsets.safeDrawing
   core/                    — чистая логика офлайн-инструментов (тестируется на JVM)
     JsonTool.kt, IdnTool.kt, SocialLinks.kt, SpfGenerator.kt
   net/                     — сетевые инструменты
@@ -117,16 +119,16 @@ app/src/main/res/font/     — Oswald, Jura, JetBrains Mono (TTF, SIL OFL)
 
 ## Дорожная карта
 
-- **0.3**: WHOIS, почта домена (MX/SPF/DMARC/DKIM), валидаторы по URL.
-- **0.4**: изображения (размер/обрезка/сжатие, офлайн), валидаторы по вставленному коду.
-- **0.5**: настройки DNS-резолвера по умолчанию, история проверок.
+- **0.4**: WHOIS, почта домена (MX/SPF/DMARC/DKIM), валидаторы по URL.
+- **0.5**: изображения (размер/обрезка/сжатие, офлайн), валидаторы по вставленному коду.
+- **0.6**: настройки DNS-резолвера по умолчанию, история проверок.
 
 «Секреты по ссылке» не переносятся: без сервера одноразовые ссылки невозможны.
 
 ## Установка
 
 Скопировать APK на телефон (USB, облако, мессенджер) и открыть; разрешить установку из
-неизвестных источников. Либо `adb install -r koleboshin-tools-0.2.apk`.
+неизвестных источников. Либо `adb install -r anko-tools-0.3.apk`.
 
 ## Лицензия
 
